@@ -18,10 +18,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.event.ActionEvent;
 import javafx.scene.input.MouseEvent;
 
-/**
- * Enhanced Controller for Students Management System
- * Includes input validation, false-positive console fixes, and field clear-down.
- */
+//Includes input validation, false-positive console fixes, and field clear-down.
+
 public class FXMLDocumentController implements Initializable {
 
     @FXML
@@ -122,7 +120,6 @@ public class FXMLDocumentController implements Initializable {
         tvStudents.setItems(list);
     }
 
-    // Changing the return type to boolean allows us to verify if SQL genuinely succeeded
     public boolean executeQuery(String query) {
         try (Connection conn = getConnection();
              Statement st = (conn != null) ? conn.createStatement() : null) {
@@ -137,9 +134,8 @@ public class FXMLDocumentController implements Initializable {
         return false;
     }
 
-    /**
-     * Core validation logic to handle incorrect data and empty values before hitting SQL
-     */
+    // Core validation logic to handle incorrect data and empty values before hitting SQL
+    
     private boolean validateInputs() {
         // Prevent empty strings causing SQL syntax crashes
         if (tfID.getText().trim().isEmpty() || tfName.getText().trim().isEmpty() || 
